@@ -92,11 +92,11 @@ int main()
 #  pragma GCC diagnostic ignored "-Wparentheses"
 #  pragma GCC diagnostic ignored "-Wbool-compare"
 #endif
-    bool wrong = 1 < x < 3;        // 等价于 (1 < x) < 3，即 bool(true) < 3
+    // bool wrong = 1 < x < 3;        // 等价于 (1 < x) < 3，即 bool(true) < 3
 #if defined(__GNUC__) && !defined(__clang__)
 #  pragma GCC diagnostic pop
 #endif
-    std::cout << "  (错误写法) 1 < x < 3 = " << wrong << "   <- 被误判为真！\n";
+    // std::cout << "  (错误写法) 1 < x < 3 = " << wrong << "   <- 被误判为真！\n";
     // 正确写法：用 && 串联两个关系
     bool correct = (1 < x) && (x < 3);
     std::cout << "  (正确写法) 1 < x && x < 3 = " << correct << '\n'; // 0
