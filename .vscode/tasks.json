@@ -18,7 +18,9 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "${workspaceFolder}/build"
+                "${workspaceFolder}/build",
+                "--target",
+                "${command:cmake.launchTargetName}"
             ],
             "dependsOn": "cmake configure",
             "group": {
