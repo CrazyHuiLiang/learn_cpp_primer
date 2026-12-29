@@ -65,8 +65,8 @@ CMake 有两个正交的旋钮：生成器（`-G`，决定构建调度方式）�
 ### macOS：无需纠结，系统即默认
 
 - 装好 Command Line Tools（`xcode-select --install`）即有 **Apple Clang + lldb**，这是 Mac 上的默认路线；生成器用 `Unix Makefiles` 或 `Ninja`（`brew install ninja`）。
-- Mac 上没有 PDB/DWARF 之争（只有 DWARF），调试器选 **lldb**：本仓库 [.vscode/launch.json](.vscode/launch.json) 已配 `"osx": { "MIMode": "lldb" }`，或装 CodeLLDB 扩展。
-- 进阶可选：`brew install llvm`（上游 LLVM，比 Apple Clang 更新）、`brew install gcc`（GNU 语义对照用，命令带版本后缀如 `g++-15`）。
+- Apple Clang 通常使用 DWARF 调试信息（不是 MSVC 的 PDB），调试器可用 **LLDB**。本仓库 [.vscode/launch.json](.vscode/launch.json) 同时提供 `cppdbg` 和 CodeLLDB 配置：使用 C/C++ 扩展的配置时，`"osx": { "MIMode": "lldb" }` 指定 LLDB；若要用 CodeLLDB，先安装该扩展，再在 F5 配置列表中选择 **`(CodeLLDB) CMake Debug`**。`cppdbg` 在 macOS 上不能把程序输出放到集成终端；需要集成终端时使用 CodeLLDB 配置。
+- 进阶可选：`brew install llvm`（上游 LLVM，比 Apple Clang 更新）、`brew install gcc`（用于对照 GNU 编译器扩展和行为；仍使用 macOS 系统环境，不会因此获得 glibc）。Homebrew GCC 命令通常带版本后缀，如 `g++-<版本号>`。
 
 ## 在 Visual Studio 中使用
 
