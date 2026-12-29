@@ -4,11 +4,14 @@
             "label": "cmake configure",
             "type": "shell",
             "command": "cmake",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "args": [
                 "-B",
-                "${workspaceFolder}/build",
+                "build",
                 "-S",
-                "${workspaceFolder}"
+                "."
             ],
             "problemMatcher": []
         },
@@ -16,9 +19,12 @@
             "label": "cmake build",
             "type": "shell",
             "command": "cmake",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "args": [
                 "--build",
-                "${workspaceFolder}/build",
+                "build",
                 "--target",
                 "${command:cmake.launchTargetName}"
             ],
